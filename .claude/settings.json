@@ -56,9 +56,7 @@
     ]
   },
   "enabledPlugins": {
-    "prisma@claude-plugins-official": true,
-    "context7@claude-plugins-official": true,
-    "superpowers@superpowers-marketplace": true
+    "prisma@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "superpowers-marketplace": {
