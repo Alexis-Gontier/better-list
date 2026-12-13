@@ -1,6 +1,9 @@
 import "server-only";
 
-import type { CommandSearchResult } from "@/features/command/schemas/command-search.schema";
+import type {
+  CommandSearchResult,
+  CommandSearchType,
+} from "@/features/command/schemas/command-search.schema";
 import {
   formatMediaFormat,
   mediaTitle,
@@ -36,12 +39,14 @@ const COMMAND_SEARCH_SIZE = 5;
  */
 export async function searchForCommand(
   q: string,
+  type?: CommandSearchType,
 ): Promise<CommandSearchResult> {
   const { includeAdult, titleLanguage } = await getPreferences();
 
   const result = await searchMedia(
     searchMediaInputSchema.parse({
       search: q,
+      type,
       page: 1,
       perPage: COMMAND_SEARCH_SIZE,
       sortField: "SEARCH_MATCH",
@@ -52,7 +57,7 @@ export async function searchForCommand(
   const fallback = result
     ? null
     : await searchMediaInMirror({
-        filters: { ...EMPTY_FILTERS, q },
+        filters: { ...EMPTY_FILTERS, q, type: type ?? null },
         includeAdult,
         page: 1,
         perPage: COMMAND_SEARCH_SIZE,

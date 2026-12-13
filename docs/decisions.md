@@ -340,3 +340,9 @@ l'historique git (`git show e122516:docs/`). Les numéros continuent après **D4
   ou d'OAuth, ni adresse de webhook, ni jeton de partage, ni email d'un emprunteur. Le fichier
   porte un champ `version` pour un futur import. C'est un lien `<a download>` vers un route
   handler, et non une action : un téléchargement n'a pas besoin de JavaScript.
+- **D83** — La palette de recherche (`Ctrl K`) filtre par type : trois puces `Tout · Anime · Manga`
+  sous le champ. Les 5 résultats suivent la puce, et Entrée comme « Tout voir » emportent le type
+  vers `/search` (`?type=MANGA`). Webtoons et light novels restent sous « Manga », comme chez
+  AniList : les séparer demanderait format et pays. Le choix tient tant que la page est ouverte,
+  pas d'une visite à l'autre. La sélection au pointeur est coupée (`disablePointerSelection`) :
+  Entrée ouvre toujours la ligne choisie au clavier, jamais celle sous le curseur.

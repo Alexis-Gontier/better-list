@@ -53,3 +53,26 @@ test("Entrée ouvre la recherche même avec le pointeur sur un résultat @anilis
     })
     .toEqual([routes.search, "berserk"]);
 });
+
+test("la puce Manga filtre la palette et suit Entrée vers /search @anilist", async ({
+  page,
+}) => {
+  await page.goto(routes.home);
+  await page.keyboard.press("ControlOrMeta+k");
+
+  await page.getByPlaceholder("Rechercher un titre…").fill("berserk");
+  await page.getByRole("radio", { name: "Manga" }).click();
+  await expect(page.getByText("Les mangas")).toBeVisible();
+  await page.keyboard.press("Enter");
+
+  await expect
+    .poll(() => {
+      const url = new URL(page.url());
+      return [
+        url.pathname,
+        url.searchParams.get("q"),
+        url.searchParams.get("type"),
+      ];
+    })
+    .toEqual([routes.search, "berserk", "MANGA"]);
+});
