@@ -1,7 +1,8 @@
 # Déployer Better-List
 
 Production sur **Vercel** (plan Hobby), base **PostgreSQL sur Neon**. Chaque fusion dans `main`
-déploie la production.
+déploie la production. Fonctions et base sont à Francfort (`fra1`, `aws-eu-central-1`) : les garder
+dans la même région (D82).
 
 ## Variables d'environnement
 

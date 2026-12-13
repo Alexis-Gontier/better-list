@@ -112,6 +112,12 @@ l'historique git (`git show e122516:docs/`). Les numéros continuent après **D4
 - **D81** — Vercel Speed Insights mesure les Web Vitals réels (gratuit sur Hobby, 10 000 événements
   par mois). `<SpeedInsights />` vit dans le layout racine ; script et mesures passent par
   `/_vercel/speed-insights/`, même origine, donc la CSP (D77) reste inchangée.
+- **D82** — Les fonctions Vercel tournent à Francfort (`"regions": ["fra1"]` dans `vercel.json`),
+  la région de la base Neon (`aws-eu-central-1`). Par défaut elles tournaient à `iad1`
+  (Washington) : chaque requête Prisma traversait l'Atlantique (environ 90 ms aller-retour), et
+  davantage pour ouvrir la connexion TLS d'une instance froide. Les appels AniList partent
+  désormais d'Europe, un peu plus lents, mais bien moins nombreux que les requêtes en base. Une
+  base déplacée doit entraîner la région des fonctions avec elle.
 
 ## Interface
 
