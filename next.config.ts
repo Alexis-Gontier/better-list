@@ -47,6 +47,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactCompiler: true,
 
+  // Pas de bloc géré dans AGENTS.md ni CLAUDE.md : `next dev` le réécrivait à chaque lancement et
+  // salissait l'arbre. La doc embarquée reste lue par l'agent `next-docs` (CLAUDE.md).
+  agentRules: false,
+
   // Active la directive `"use cache"` (+ PPR par défaut). C'est le seul mécanisme de cache qui
   // s'applique à AniList : son endpoint GraphQL est en POST, or le Data Cache de `fetch` ne
   // mémorise que les GET.
