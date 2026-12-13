@@ -65,8 +65,11 @@ const SEARCH_DEBOUNCE_MS = 250;
  * les deux thèmes.
  *
  * `cursor-pointer` : chaque ligne mène à une page, et le curseur doit le dire comme un lien.
+ * `hover:bg-accent/50` : le survol ne sélectionne plus (`disablePointerSelection`), il se voit
+ * donc à demi-teinte, pour ne pas se confondre avec la ligne qu'Entrée ouvrira.
  */
-const ITEM_CLASS = "cursor-pointer data-[selected=true]:bg-accent";
+const ITEM_CLASS =
+  "cursor-pointer hover:bg-accent/50 data-[selected=true]:bg-accent";
 
 /** La valeur cmdk de la ligne « Rechercher … » — distincte de tout id AniList, qui est numérique. */
 const SEARCH_ALL_VALUE = "search-all";
@@ -216,8 +219,13 @@ export function CommandSearch() {
           `shouldFilter={false}` : le tri et le filtrage sont ceux d'AniList. Laisser cmdk refiltrer
           sur le texte des lignes masquerait un résultat trouvé par un titre alternatif — chercher
           « Sousou no » ramène *Frieren*, dont le titre affiché ne contient pas ces mots.
+
+          `disablePointerSelection` : sinon cmdk sélectionne la ligne survolée au moindre mouvement,
+          et Entrée ouvrait la fiche sous le curseur au lieu de la recherche. Le survol n'est plus
+          qu'un style (`ITEM_CLASS`), le clic ouvre toujours la ligne.
         */}
         <Command
+          disablePointerSelection
           onValueChange={setSelected}
           shouldFilter={false}
           value={selected}
