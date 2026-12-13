@@ -33,11 +33,12 @@ export async function GET(request: NextRequest) {
 
   const parsed = commandSearchQuerySchema.safeParse({
     q: request.nextUrl.searchParams.get("q") ?? "",
+    type: request.nextUrl.searchParams.get("type") ?? undefined,
   });
 
   if (!parsed.success) {
     return Response.json({ error: "Invalid query" }, { status: 400 });
   }
 
-  return Response.json(await searchForCommand(parsed.data.q));
+  return Response.json(await searchForCommand(parsed.data.q, parsed.data.type));
 }

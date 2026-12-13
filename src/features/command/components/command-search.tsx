@@ -11,7 +11,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -26,11 +26,13 @@ import {
 } from "@/components/ui/command";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
 import { Spinner } from "@/components/ui/spinner";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { routes } from "@/config/routes";
 import { highlightMatch } from "@/features/command/lib/highlight-match";
 import {
   COMMAND_SEARCH_MIN_LENGTH,
   type CommandSearchResult,
+  type CommandSearchType,
   commandSearchResultSchema,
 } from "@/features/command/schemas/command-search.schema";
 import { serializeSearchFilters } from "@/features/media/lib/search-params";
@@ -65,11 +67,31 @@ const SEARCH_DEBOUNCE_MS = 250;
  * les deux thèmes.
  *
  * `cursor-pointer` : chaque ligne mène à une page, et le curseur doit le dire comme un lien.
+ * `hover:bg-accent/50` : le survol ne sélectionne plus (`disablePointerSelection`), il se voit
+ * donc à demi-teinte, pour ne pas se confondre avec la ligne qu'Entrée ouvrira.
  */
-const ITEM_CLASS = "cursor-pointer data-[selected=true]:bg-accent";
+const ITEM_CLASS =
+  "cursor-pointer hover:bg-accent/50 data-[selected=true]:bg-accent";
 
 /** La valeur cmdk de la ligne « Rechercher … » — distincte de tout id AniList, qui est numérique. */
 const SEARCH_ALL_VALUE = "search-all";
+
+/**
+ * Les puces de type (D83). « Tout » n'est pas un type AniList : c'est l'absence de filtre, d'où une
+ * valeur à part que le `ToggleGroup` peut tenir, traduite en `null`.
+ */
+const ALL_TYPES = "ALL";
+const TYPE_CHIPS = [
+  { value: ALL_TYPES, label: "Tout" },
+  { value: "ANIME", label: "Anime" },
+  { value: "MANGA", label: "Manga" },
+] as const;
+
+/** Ce que la ligne « Rechercher … » annonce couvrir. */
+const SCOPE_LABEL: Record<CommandSearchType, string> = {
+  ANIME: "Les animes",
+  MANGA: "Les mangas",
+};
 
 /**
  * Où en est la recherche du terme courant.
@@ -87,6 +109,8 @@ export function CommandSearch() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [type, setType] = useState<CommandSearchType | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<SearchState>({ phase: "idle" });
   /*
     **La ligne sélectionnée est pilotée.** Dès qu'un terme est tapé, elle se pose sur « Rechercher
@@ -99,6 +123,11 @@ export function CommandSearch() {
 
   const term = useDebouncedValue(query.trim(), SEARCH_DEBOUNCE_MS);
   const searchable = term.length >= COMMAND_SEARCH_MIN_LENGTH;
+  /*
+    La clé d'une réponse porte le type autant que le terme : sans lui, la réponse à « berserk » tout
+    type, arrivée après un clic sur « Manga », s'afficherait sous la mauvaise puce.
+  */
+  const requestKey = `${type ?? ALL_TYPES}:${term}`;
 
   /*
     `⌘K` sur Mac, `Ctrl K` ailleurs — les deux ouvrent, et referment si la palette est déjà là.
@@ -131,24 +160,24 @@ export function CommandSearch() {
     }
 
     const controller = new AbortController();
-    setState({ phase: "loading", query: term });
+    setState({ phase: "loading", query: requestKey });
 
     upfetch(routes.api.search, {
-      params: { q: term },
+      params: { q: term, type: type ?? undefined },
       schema: commandSearchResultSchema,
       signal: controller.signal,
     })
       .then((result) => {
-        setState({ phase: "done", query: term, result });
+        setState({ phase: "done", query: requestKey, result });
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
         console.error(error);
-        setState({ phase: "error", query: term });
+        setState({ phase: "error", query: requestKey });
       });
 
     return () => controller.abort();
-  }, [open, searchable, term]);
+  }, [open, searchable, term, type, requestKey]);
 
   /** Fermer, puis aller ailleurs : la palette ne doit pas rester ouverte sur la page d'arrivée. */
   const go = (href: string) => {
@@ -160,10 +189,13 @@ export function CommandSearch() {
     « Tout voir » emmène le terme tapé jusqu'à `/search`, par le même sérialiseur que la page
     relit : la recherche complète reprend exactement là où la palette s'arrête.
   */
-  const searchHref = serializeSearchFilters(routes.search, { q: query.trim() });
+  const searchHref = serializeSearchFilters(routes.search, {
+    q: query.trim(),
+    type,
+  });
 
   const result =
-    state.phase === "done" && state.query === term ? state.result : null;
+    state.phase === "done" && state.query === requestKey ? state.result : null;
 
   return (
     <>
@@ -216,8 +248,13 @@ export function CommandSearch() {
           `shouldFilter={false}` : le tri et le filtrage sont ceux d'AniList. Laisser cmdk refiltrer
           sur le texte des lignes masquerait un résultat trouvé par un titre alternatif — chercher
           « Sousou no » ramène *Frieren*, dont le titre affiché ne contient pas ces mots.
+
+          `disablePointerSelection` : sinon cmdk sélectionne la ligne survolée au moindre mouvement,
+          et Entrée ouvrait la fiche sous le curseur au lieu de la recherche. Le survol n'est plus
+          qu'un style (`ITEM_CLASS`), le clic ouvre toujours la ligne.
         */}
         <Command
+          disablePointerSelection
           onValueChange={setSelected}
           shouldFilter={false}
           value={selected}
@@ -228,8 +265,37 @@ export function CommandSearch() {
               if (value.trim()) setSelected(SEARCH_ALL_VALUE);
             }}
             placeholder="Rechercher un titre…"
+            ref={inputRef}
             value={query}
           />
+
+          {/*
+            **Les puces de type (D83)**, visibles avant même de taper : on peut choisir « Manga » puis
+            écrire. Un clic sur la puce active renvoie `""` : il est ignoré, pour qu'une puce ne se
+            décoche pas en « Tout » sans qu'on l'ait demandé. Changer de puce remet la sélection sur
+            « Rechercher … » : Entrée mène toujours à la recherche, filtrée.
+          */}
+          <ToggleGroup
+            aria-label="Type d'œuvre"
+            className="justify-start px-3 pt-2"
+            onValueChange={(next) => {
+              if (!next) return;
+              setType(next === ALL_TYPES ? null : (next as CommandSearchType));
+              if (query.trim()) setSelected(SEARCH_ALL_VALUE);
+              // Le focus revient au champ : on continue de taper, et Entrée part de là.
+              inputRef.current?.focus();
+            }}
+            size="sm"
+            type="single"
+            value={type ?? ALL_TYPES}
+            variant="outline"
+          >
+            {TYPE_CHIPS.map((chip) => (
+              <ToggleGroupItem key={chip.value} value={chip.value}>
+                {chip.label}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
 
           {/*
             **Le nombre de résultats et « Tout voir »** (décision d'Alexis du 13 septembre 2026) —
@@ -289,7 +355,7 @@ export function CommandSearch() {
                     s'arrêtait au milieu de la ligne. Le raccourci la masque.
                   */}
                   <CommandShortcut className="tracking-normal">
-                    Tout le catalogue
+                    {type ? SCOPE_LABEL[type] : "Tout le catalogue"}
                   </CommandShortcut>
                 </CommandItem>
               </CommandGroup>

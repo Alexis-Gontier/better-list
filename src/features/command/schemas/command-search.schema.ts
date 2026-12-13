@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { mediaTypeSchema } from "@/features/media/schemas/media.schema";
 import { entryStatusSchema } from "@/features/tracking/schemas/tracking.schema";
 
 /**
@@ -20,8 +21,12 @@ import { entryStatusSchema } from "@/features/tracking/schemas/tracking.schema";
  */
 export const COMMAND_SEARCH_MIN_LENGTH = 2;
 
+/** Les puces de la palette (D83). Absent : on cherche dans tout le catalogue. */
+export type CommandSearchType = z.infer<typeof mediaTypeSchema>;
+
 export const commandSearchQuerySchema = z.object({
   q: z.string().trim().min(COMMAND_SEARCH_MIN_LENGTH).max(100),
+  type: mediaTypeSchema.optional(),
 });
 
 /**
