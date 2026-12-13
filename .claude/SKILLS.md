@@ -33,8 +33,8 @@ Copiées depuis les skills personnelles (`~/.claude/skills/`) le **7 août 2026*
 | `prisma-client-api` | Prisma |
 | `upfetch` | up-fetch |
 
-Ces cinq-là existent aussi en version personnelle sur la machine actuelle, donc **en double dans
-la liste des skills**. Le doublon est le prix de la portabilité : il est assumé, pas accidentel.
+Les versions personnelles ont depuis été retirées de `~/.claude/skills/` : la copie du dépôt est
+la seule.
 
 Copiées le **11 octobre 2026**, pour les tests de bout en bout.
 
@@ -43,25 +43,29 @@ Copiées le **11 octobre 2026**, pour les tests de bout en bout.
 | `playwright-cli` | Microsoft — `pnpm dlx @playwright/cli@0.1.22 install --skills` |
 | `playwright-best-practices` | currents.dev — github.com/currents-dev/playwright-best-practices-skill @ `283d5cb` (21 juillet 2026) |
 
-`playwright-best-practices` existe aussi en version personnelle, **mais incomplète** : le seul
-`SKILL.md`, sans les 58 fiches de référence vers lesquelles il renvoie. La copie du dépôt fait foi.
+La copie du dépôt est la seule : la version personnelle de `playwright-best-practices` a été
+retirée.
 `playwright-cli` se rafraîchit en relançant sa commande à chaque montée de version de
 `@playwright/test` ; elle a ajouté `.playwright-cli/` au `.gitignore`.
 
+Déplacée du scope personnel vers le dépôt le **13 décembre 2026** (#88).
+
+| Skill | Origine |
+| --- | --- |
+| `prisma-patterns` | ECC (`metadata.origin` de son `SKILL.md`) |
+
 ### Rafraîchir une copie
 
-```bash
-cp -r ~/.claude/skills/<nom> .claude/skills/<nom>
-```
-
-Puis mettre à jour la date ci-dessus. À faire quand la bibliothèque sous-jacente change de version
+Plus aucune copie personnelle ne sert de source : réinstaller la skill depuis son origine dans un
+dossier temporaire (skill `skill-audit`), relire le diff, puis remplacer le dossier de
+`.claude/skills/<nom>`. Mettre ensuite à jour la date ci-dessus. À faire quand la bibliothèque sous-jacente change de version
 majeure — Better Auth, Prisma, up-fetch — pas au fil de l'eau.
 
 ## Retirées le 19 octobre 2026
 
 `create-auth` et `prisma-database-setup` servaient à installer l'auth et la base, ce qui est fait.
 `email-and-password-best-practices` décrivait un mode de connexion désactivé (GitHub seul). Si
-l'un de ces besoins revient, recopier la skill depuis `~/.claude/skills/`.
+l'un de ces besoins revient, réinstaller la skill depuis son origine.
 
 ## Agents
 
