@@ -56,14 +56,8 @@
     ]
   },
   "enabledPlugins": {
-    "prisma@claude-plugins-official": true
-  },
-  "extraKnownMarketplaces": {
-    "superpowers-marketplace": {
-      "source": {
-        "source": "github",
-        "repo": "obra/superpowers-marketplace"
-      }
-    }
+    "prisma@claude-plugins-official": true,
+    "web@claude-config": true,
+    "next@claude-config": true
   }
 }
