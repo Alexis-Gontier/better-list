@@ -22,10 +22,10 @@
       "Bash(git branch*)",
       "Bash(gh pr view*)",
       "Bash(gh pr diff*)",
-      "Bash(gh pr merge*)",
       "Bash(gh run list*)",
       "Bash(gh run view*)"
-    ]
+    ],
+    "ask": ["Bash(gh pr merge*)", "PowerShell(gh pr merge*)"]
   },
   "hooks": {
     "PreToolUse": [
@@ -56,14 +56,8 @@
     ]
   },
   "enabledPlugins": {
-    "prisma@claude-plugins-official": true
-  },
-  "extraKnownMarketplaces": {
-    "superpowers-marketplace": {
-      "source": {
-        "source": "github",
-        "repo": "obra/superpowers-marketplace"
-      }
-    }
+    "prisma@claude-plugins-official": true,
+    "web@claude-config": true,
+    "next@claude-config": true
   }
 }

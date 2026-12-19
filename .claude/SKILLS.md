@@ -7,8 +7,8 @@ contrôle, sans trace de son origine. (Les *plugins*, eux, sont suivis dans
 personnel, propre à la machine, qui ne voyage pas avec le dépôt.)
 
 **Copier une skill dans `.claude/skills/` **est** donc le mécanisme de lock** : le contenu est
-figé et versionné avec le projet. C'est le choix retenu ici, pour que le dépôt suffise sur une
-machine neuve. La contrepartie est que ces copies ne recevront jamais les corrections amont.
+figé et versionné avec le projet. La contrepartie est que ces copies ne recevront jamais les
+corrections amont. Ne sont donc copiées ici que les skills absentes des plugins ci-dessous.
 
 Ce fichier remplace le lock manquant : il dit d'où vient chaque skill et quand elle a été copiée.
 **À mettre à jour à chaque ajout ou rafraîchissement d'une skill.**
@@ -21,20 +21,29 @@ Ce fichier remplace le lock manquant : il dit d'où vient chaque skill et quand 
 | `anilist-read` | Ajouter une lecture AniList : document, schéma, cache, quota. Ses `references/` portent l'inventaire des champs et des filtres AniList |
 | `e2e-test` | Écrire un test Playwright ici : comptes de test, tag `@anilist`, lancement |
 
+## Fournies par les plugins `claude-config`
+
+`.claude/settings.json` active `web` et `next`, deux plugins du marketplace privé
+`Alexis-Gontier/claude-config`. Le dépôt ne suffit donc plus seul : une machine neuve doit d'abord
+passer par l'`install.ps1` de `claude-config`.
+
+| Plugin | Remplace les copies retirées le 19 décembre 2026 |
+| --- | --- |
+| `web` | `better-auth-best-practices`, `better-auth-security-best-practices`, `prisma-cli`, `prisma-client-api` |
+| `next` | l'agent `next-docs` |
+
+`web` fournit aussi un `convention-reviewer` générique : celui du dépôt, plus précis, fait foi.
+
 ## Copies figées de skills externes
 
-Copiées depuis les skills personnelles (`~/.claude/skills/`) le **7 août 2026**.
+Copiée depuis les skills personnelles (`~/.claude/skills/`) le **7 août 2026**.
 
 | Skill | Origine |
 | --- | --- |
-| `better-auth-best-practices` | Better Auth |
-| `better-auth-security-best-practices` | Better Auth |
-| `prisma-cli` | Prisma |
-| `prisma-client-api` | Prisma |
 | `upfetch` | up-fetch |
 
-Ces cinq-là existent aussi en version personnelle sur la machine actuelle, donc **en double dans
-la liste des skills**. Le doublon est le prix de la portabilité : il est assumé, pas accidentel.
+La version personnelle a depuis été retirée de `~/.claude/skills/` : la copie du dépôt est la
+seule.
 
 Copiées le **11 octobre 2026**, pour les tests de bout en bout.
 
@@ -43,29 +52,32 @@ Copiées le **11 octobre 2026**, pour les tests de bout en bout.
 | `playwright-cli` | Microsoft — `pnpm dlx @playwright/cli@0.1.22 install --skills` |
 | `playwright-best-practices` | currents.dev — github.com/currents-dev/playwright-best-practices-skill @ `283d5cb` (21 juillet 2026) |
 
-`playwright-best-practices` existe aussi en version personnelle, **mais incomplète** : le seul
-`SKILL.md`, sans les 58 fiches de référence vers lesquelles il renvoie. La copie du dépôt fait foi.
+La copie du dépôt est la seule : la version personnelle de `playwright-best-practices` a été
+retirée.
 `playwright-cli` se rafraîchit en relançant sa commande à chaque montée de version de
 `@playwright/test` ; elle a ajouté `.playwright-cli/` au `.gitignore`.
 
+Déplacée du scope personnel vers le dépôt le **13 décembre 2026** (#88).
+
+| Skill | Origine |
+| --- | --- |
+| `prisma-patterns` | ECC (`metadata.origin` de son `SKILL.md`) |
+
 ### Rafraîchir une copie
 
-```bash
-cp -r ~/.claude/skills/<nom> .claude/skills/<nom>
-```
-
-Puis mettre à jour la date ci-dessus. À faire quand la bibliothèque sous-jacente change de version
-majeure — Better Auth, Prisma, up-fetch — pas au fil de l'eau.
+Plus aucune copie personnelle ne sert de source : réinstaller la skill depuis son origine dans un
+dossier temporaire (skill `skill-audit`), relire le diff, puis remplacer le dossier de
+`.claude/skills/<nom>`. Mettre ensuite à jour la date ci-dessus. À faire quand la bibliothèque
+sous-jacente change de version majeure — Prisma, up-fetch — pas au fil de l'eau.
 
 ## Retirées le 19 octobre 2026
 
 `create-auth` et `prisma-database-setup` servaient à installer l'auth et la base, ce qui est fait.
 `email-and-password-best-practices` décrivait un mode de connexion désactivé (GitHub seul). Si
-l'un de ces besoins revient, recopier la skill depuis `~/.claude/skills/`.
+l'un de ces besoins revient, réinstaller la skill depuis son origine.
 
 ## Agents
 
 | Agent | Rôle |
 | --- | --- |
 | `convention-reviewer` | Relit un diff contre `CLAUDE.md`, `.claude/rules/` et `docs/decisions.md` |
-| `next-docs` | Répond sur Next 16 depuis `node_modules/next/dist/docs/` |

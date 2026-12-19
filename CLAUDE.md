@@ -32,7 +32,7 @@ l'écran vu tournant au navigateur, en 1440 et en 390 px.
 
 ## Architecture
 
-Next 16.3 (App Router, `cacheComponents`, React Compiler) · React 19 · Prisma 7 sur Neon ·
+Next 16.4 (App Router, `cacheComponents`, React Compiler) · React 19 · Prisma 7 sur Neon ·
 Better Auth · Zod 4 · Tailwind 4 + shadcn · Vercel Hobby.
 
 - `src/app/` ne fait que du routing. Le code métier vit dans `src/features/<domaine>/` :
@@ -81,7 +81,7 @@ la spec et le plan. Mettre à jour `conception.md` §5 et §6 dans la PR qui liv
 ## Environnement
 
 - Windows : PowerShell et Git Bash.
-- Pour une API Next incertaine, demander à l'agent `next-docs`, qui lit
+- Pour une API Next incertaine, demander à l'agent `next-docs` (plugin `next`), qui lit
   `node_modules/next/dist/docs/`. Pour une autre bibliothèque, Context7 plutôt que la mémoire.
 - Avant une PR, l'agent `convention-reviewer` relit le diff contre ces conventions.
 - Skills du projet : `new-feature`, `anilist-read` (ses `references/` inventorient ce qu'AniList
