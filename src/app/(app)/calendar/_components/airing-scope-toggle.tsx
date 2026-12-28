@@ -4,6 +4,7 @@ import {
   type CalendarScope,
   serializeCalendarParams,
 } from "@/app/(app)/calendar/_lib/calendar-params";
+import { LinkPending } from "@/components/shared/link-pending";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { routes } from "@/config/routes";
@@ -48,6 +49,7 @@ export function AiringScopeToggle({
           })}
         >
           Ce que je suis
+          <LinkPending />
         </Link>
       </Button>
 
@@ -64,6 +66,7 @@ export function AiringScopeToggle({
           })}
         >
           Tout
+          <LinkPending />
         </Link>
       </Button>
     </ButtonGroup>

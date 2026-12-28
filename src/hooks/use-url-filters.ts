@@ -1,6 +1,7 @@
 "use client";
 
 import { useQueryStates } from "nuqs";
+import { useTransition } from "react";
 
 /**
  * Brancher un jeu de parseurs nuqs sur l'URL, avec les trois réglages que ce projet veut partout.
@@ -16,11 +17,14 @@ import { useQueryStates } from "nuqs";
  * parseurs qu'on lui passe qui portent le métier, et ils restent chez eux — `features/media/lib/`
  * pour la recherche, `features/tracking/lib/` pour la bibliothèque —, lus dans les deux sens par le
  * serveur (`createLoader`) et par ce hook.
+ *
+ * Le troisième élément dit si le serveur travaille encore sur le dernier filtre (D83).
  */
 export function useUrlFilters<
   Parsers extends Parameters<typeof useQueryStates>[0],
 >(parsers: Parsers, options?: Parameters<typeof useQueryStates>[1]) {
-  return useQueryStates(parsers, {
+  const [isPending, startTransition] = useTransition();
+  const [filters, setFilters] = useQueryStates(parsers, {
     /** Le bouton retour doit défaire un filtre, pas quitter la page. */
     history: "push",
     /**
@@ -31,6 +35,7 @@ export function useUrlFilters<
     shallow: false,
     /** Une valeur par défaut n'encombre pas l'URL, donc ne se retrouve pas dans un lien partagé. */
     clearOnDefault: true,
+    startTransition,
     /*
       Ce que l'écran ajoute, et lui seul. Posé **après** les trois réglages pour qu'un appelant
       puisse compléter — l'anti-rebond d'un champ de saisie, par exemple — mais l'ordre le laisse
@@ -40,4 +45,6 @@ export function useUrlFilters<
     */
     ...options,
   });
+
+  return [filters, setFilters, isPending] as const;
 }

@@ -50,7 +50,6 @@ const STATUS_ORDER: EntryStatus[] = [
 type EntryStatusSelectProps = {
   value: EntryStatus;
   onValueChange: (value: EntryStatus) => void;
-  disabled?: boolean;
   /**
    * La largeur est **négociable, pas le reste.**
    *
@@ -65,12 +64,10 @@ type EntryStatusSelectProps = {
 export function EntryStatusSelect({
   value,
   onValueChange,
-  disabled,
   className,
 }: EntryStatusSelectProps) {
   return (
     <Select
-      disabled={disabled}
       onValueChange={(next) => onValueChange(next as EntryStatus)}
       value={value}
     >

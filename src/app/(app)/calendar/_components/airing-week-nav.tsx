@@ -2,6 +2,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 import { WEEK_OFFSET_LIMIT } from "@/app/(app)/calendar/_lib/airing-week";
 import { serializeCalendarParams } from "@/app/(app)/calendar/_lib/calendar-params";
+import { LinkPending } from "@/components/shared/link-pending";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/config/routes";
 
@@ -56,6 +57,7 @@ export function AiringWeekNav({
             })}
           >
             <ChevronLeftIcon />
+            <LinkPending />
           </Link>
         )}
       </Button>
@@ -77,6 +79,7 @@ export function AiringWeekNav({
             })}
           >
             <ChevronRightIcon />
+            <LinkPending />
           </Link>
         )}
       </Button>
@@ -98,7 +101,10 @@ export function AiringWeekNav({
       */}
       {offset !== 0 ? (
         <Button asChild className="ml-auto" size="sm" variant="ghost">
-          <Link href={routes.calendar}>Aujourd'hui</Link>
+          <Link href={routes.calendar}>
+            Aujourd'hui
+            <LinkPending />
+          </Link>
         </Button>
       ) : null}
     </div>

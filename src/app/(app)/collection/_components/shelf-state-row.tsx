@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LinkPending } from "@/components/shared/link-pending";
 import { routes } from "@/config/routes";
 import {
   COLLECTION_STATE_OPTIONS,
@@ -66,6 +67,7 @@ export function ShelfStateRow({
               >
                 {counts[option.value]}
               </span>
+              <LinkPending />
             </Link>
           </li>
         ))}

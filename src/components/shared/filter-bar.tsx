@@ -267,6 +267,8 @@ type FilterBarProps = {
    */
   canClear?: boolean;
   onClearAll: () => void;
+  /** Le serveur travaille encore : atténue les résultats (`data-results`, D83). */
+  pending: boolean;
 };
 
 export function FilterBar({
@@ -275,9 +277,12 @@ export function FilterBar({
   chips,
   canClear = false,
   onClearAll,
+  pending,
 }: FilterBarProps) {
   return (
     <BarRoot collapsible={panel !== undefined}>
+      <span data-navigating={pending || undefined} hidden />
+
       {/*
         Deux groupes, pas cinq contrôles alignés : à gauche ce qui **compose la requête** — le
         terme, le type, le tri —, à droite ce qui **l'élargit**. L'écart entre les deux (`gap-6`)

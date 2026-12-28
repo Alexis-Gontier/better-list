@@ -7,7 +7,6 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { AddMediaDialog } from "@/app/(app)/lists/[id]/_components/add-media-dialog";
 import { ForkButton } from "@/app/(app)/lists/[id]/_components/fork-button";
 import { ListActionsMenu } from "@/app/(app)/lists/[id]/_components/list-actions-menu";
@@ -19,6 +18,7 @@ import {
   CatalogueGridSkeleton,
   WIDEST_COLUMN_COUNT,
 } from "@/components/shared/catalogue-grid";
+import { SuspenseReveal } from "@/components/shared/suspense-reveal";
 import { Button } from "@/components/ui/button";
 import {
   Empty,
@@ -109,9 +109,9 @@ export default function ListPage({
 }: PageProps<"/lists/[id]">) {
   return (
     <div className="flex flex-col gap-6">
-      <Suspense fallback={<ListDetailSkeleton />}>
+      <SuspenseReveal fallback={<ListDetailSkeleton />}>
         <ListDetail params={params} searchParams={searchParams} />
-      </Suspense>
+      </SuspenseReveal>
     </div>
   );
 }

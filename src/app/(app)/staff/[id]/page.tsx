@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import * as z from "zod";
-
 import { ReportAniListStatus } from "@/components/layout/anilist-outage-notice";
 import { CataloguePagination } from "@/components/shared/catalogue-pagination";
+import { SuspenseReveal } from "@/components/shared/suspense-reveal";
 import { Badge } from "@/components/ui/badge";
 import {
   Empty,
@@ -81,9 +80,11 @@ export default function StaffPage({
   searchParams,
 }: PageProps<"/staff/[id]">) {
   return (
-    <Suspense fallback={<PersonPageSkeleton />}>
-      <StaffContent params={params} searchParams={searchParams} />
-    </Suspense>
+    <SuspenseReveal fallback={<PersonPageSkeleton />}>
+      <div data-results>
+        <StaffContent params={params} searchParams={searchParams} />
+      </div>
+    </SuspenseReveal>
   );
 }
 

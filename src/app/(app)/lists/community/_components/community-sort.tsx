@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { LinkPending } from "@/components/shared/link-pending";
 import { routes } from "@/config/routes";
 import type { CommunitySort as Sort } from "@/features/lists/server/community.queries";
 import { cn } from "@/lib/utils";
@@ -31,6 +32,7 @@ export function CommunitySort({ active }: { active: Sort }) {
           scroll={false}
         >
           {label}
+          <LinkPending />
         </Link>
       ))}
     </nav>

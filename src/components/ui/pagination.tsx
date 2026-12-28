@@ -6,6 +6,7 @@ import {
 import Link from "next/link";
 import type * as React from "react";
 
+import { LinkPending } from "@/components/shared/link-pending";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -43,7 +44,8 @@ type PaginationLinkProps = {
   React.ComponentProps<typeof Link>;
 
 /**
- * `next/link` et non l'`<a>` du registre — **seule modification apportée au composant généré.**
+ * `next/link` et non l'`<a>` du registre, plus `LinkPending` (D83) — **les seules modifications
+ * apportées au composant généré.**
  *
  * L'ancre nue force une navigation complète : sur une page en rendu partiel, changer de page
  * rejouerait toute la coquille au lieu de ne re-rendre que la grille. C'est l'adaptation que shadcn
@@ -53,6 +55,7 @@ function PaginationLink({
   className,
   isActive,
   size = "icon",
+  children,
   ...props
 }: PaginationLinkProps) {
   return (
@@ -67,7 +70,10 @@ function PaginationLink({
         data-slot="pagination-link"
         data-active={isActive}
         {...props}
-      />
+      >
+        {children}
+        <LinkPending />
+      </Link>
     </Button>
   );
 }

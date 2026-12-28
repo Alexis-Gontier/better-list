@@ -4,6 +4,37 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+  La courbe de tout ce qui entre, sort ou répond à un geste (D84) : elle part vite, donc le geste
+  paraît pris en compte tout de suite. Elle remplace aussi le `ease-out` de Tailwind.
+*/
+@theme {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Menus, fenêtres et infobulles de shadcn l'attendent dans `--tw-ease`, sinon c'est `ease`. */
+@layer base {
+  [data-slot$="-content"],
+  [data-slot$="-overlay"] {
+    --tw-ease: var(--ease-out);
+  }
+}
+
+/* En mouvement réduit ils gardent leur fondu, sans glisser ni grandir. Hors couche, pour l'emporter
+   sur les utilitaires. */
+@media (prefers-reduced-motion: reduce) {
+  [data-slot$="-content"] {
+    --tw-enter-opacity: 0;
+    --tw-enter-scale: 1;
+    --tw-enter-translate-x: 0;
+    --tw-enter-translate-y: 0;
+    --tw-exit-opacity: 0;
+    --tw-exit-scale: 1;
+    --tw-exit-translate-x: 0;
+    --tw-exit-translate-y: 0;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -384,5 +415,98 @@
       animation-timeline: view();
       animation-range: entry 0% cover 45%;
     }
+  }
+}
+
+/*
+  Les transitions de vue (D82) : le squelette s'efface, le contenu arrive en fondu
+  (`SuspenseReveal`). La racine n'est pas fondue : tout ce qui n'a pas de transition à soi change
+  d'un coup, comme avant, au lieu de se figer le temps de l'animation.
+*/
+::view-transition {
+  /* Le calque capte sinon les clics tant que l'animation court. */
+  pointer-events: none;
+}
+
+/* Même sans fondu, le groupe racine garde 250 ms d'animation du navigateur : la transition, et celle
+   qui attend derrière elle, dureraient d'autant. */
+::view-transition-group(root) {
+  animation: none;
+}
+
+::view-transition-old(root) {
+  display: none;
+}
+
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(.reveal-out) {
+  animation: 120ms var(--ease-out) both view-fade-out;
+}
+
+::view-transition-new(.reveal-in) {
+  animation: 200ms var(--ease-out) both view-fade-in;
+}
+
+/* Les groupes animés se peignent au-dessus de la page : sans nom à lui, l'en-tête collant passerait
+   dessous dès qu'on a défilé. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@keyframes view-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes view-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.reveal-out),
+  ::view-transition-new(.reveal-in) {
+    animation: none;
+  }
+}
+
+/*
+  L'attente (D83) : dès qu'un filtre, une page ou une semaine est demandé, les résultats en place
+  s'atténuent, et ceux qui les remplacent remontent à pleine opacité. Une transition, pas une
+  animation : une réponse rapide la renverse en route, sans saut.
+*/
+[data-results] {
+  transition: opacity 200ms var(--ease-out);
+}
+
+main:has([data-navigating]) [data-results] {
+  opacity: 0.5;
+}
+
+/*
+  L'icône d'un bouton bascule (favori, « j'aime ») s'enfonce sous le doigt et revient en se
+  remplissant. Une transition : un second clic la reprend où elle en est.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .press-icon {
+    transition: scale 150ms var(--ease-out);
+  }
+
+  button:active > .press-icon {
+    scale: 0.8;
   }
 }

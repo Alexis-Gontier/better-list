@@ -60,7 +60,7 @@ test.describe("listes sociales", () => {
       });
       await expect(unlike).toHaveText("1");
       // Le compteur est optimiste : on attend que le serveur ait fini (le bouton se réarme).
-      await expect(unlike).toBeEnabled();
+      await expect(unlike).toHaveAttribute("aria-busy", "false");
       await memberPage.reload();
       await expect(unlike).toHaveText("1");
 

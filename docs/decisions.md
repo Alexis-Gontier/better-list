@@ -112,6 +112,23 @@ l'historique git (`git show e122516:docs/`). Les numéros continuent après **D4
 - **D81** — Vercel Speed Insights mesure les Web Vitals réels (gratuit sur Hobby, 10 000 événements
   par mois). `<SpeedInsights />` vit dans le layout racine ; script et mesures passent par
   `/_vercel/speed-insights/`, même origine, donc la CSP (D77) reste inchangée.
+- **D82** — Les chargements passent par des View Transitions (`SuspenseReveal`, `<ViewTransition>` de
+  React, sans dépendance) : le squelette s'efface, le contenu arrive en fondu, 200 ms au plus. Un
+  seul par écran, sur la zone principale, plus le panneau d'onglets de la fiche : React enchaîne les
+  transitions, et l'accueil, le profil et `/settings`, faits de zones indépendantes, clignoteraient.
+  La racine n'est pas fondue, l'en-tête porte son propre nom pour rester au-dessus, et rien ne bouge
+  sous `prefers-reduced-motion`. Pas de jaquette qui grandit de la grille vers la fiche : il
+  faudrait que la fiche soit prête au clic, donc précharger, et le quota AniList l'interdit.
+- **D83** — Un changement de filtre, de tri, de page ou de semaine atténue les résultats en place
+  (`data-results`, 50 %) dès le clic et jusqu'à la réponse, au lieu de les laisser figés. Le contrôle
+  pose `data-navigating` (`LinkPending` dans un lien, `pending` d'une `FilterBar`), et une règle
+  `:has()` de `globals.css` fait le reste : aucun contexte React, les résultats restent rendus par
+  le serveur. Pas de retour au squelette : la grille disparaîtrait à chaque frappe.
+- **D84** — Une seule courbe pour ce qui entre, sort ou répond à un geste : `--ease-out`, dans
+  `globals.css`, qui remplace celle de Tailwind et passe aux composants shadcn par `--tw-ease`, sans
+  toucher à leur code (D35). En mouvement réduit, menus et fenêtres gardent leur fondu et perdent
+  glissement et zoom. Un contrôle dont le nouvel état est déjà affiché ne se grise pas pendant
+  l'enregistrement, et reprend la valeur du serveur si l'écriture échoue.
 
 ## Interface
 

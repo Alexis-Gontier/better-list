@@ -2,9 +2,9 @@ import { ArrowLeftIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { SeriesHeader } from "@/app/(app)/collection/[mediaId]/_components/series-header";
 import { VolumeBoard } from "@/app/(app)/collection/[mediaId]/_components/volume-board";
+import { SuspenseReveal } from "@/components/shared/suspense-reveal";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { routes } from "@/config/routes";
@@ -58,9 +58,9 @@ export default function CollectionSeriesPage({
         Ma collection
       </Link>
 
-      <Suspense fallback={<SeriesSkeleton />}>
+      <SuspenseReveal fallback={<SeriesSkeleton />}>
         <Series params={params} />
-      </Suspense>
+      </SuspenseReveal>
     </div>
   );
 }

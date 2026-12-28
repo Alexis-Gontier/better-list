@@ -71,7 +71,7 @@ export function MobileNav() {
         Le titre et la description sont obligatoires pour Radix — sans eux, le panneau est annoncé
         sans nom. Ils sont masqués visuellement : à l'écran, deux sections nommées suffisent.
       */}
-      <SheetContent side="left" className="gap-0">
+      <SheetContent side="left" className="gap-0 ease-out">
         <SheetHeader className="sr-only">
           <SheetTitle>Navigation</SheetTitle>
           <SheetDescription>

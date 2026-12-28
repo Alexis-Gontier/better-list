@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { ListsEmpty } from "@/app/(app)/lists/_components/lists-empty";
 import {
   LISTS_GRID_COLUMNS,
   ListsGridSkeleton,
 } from "@/app/(app)/lists/_components/lists-grid";
 import { ListsHeader } from "@/app/(app)/lists/_components/lists-header";
+import { SuspenseReveal } from "@/components/shared/suspense-reveal";
 import { ListCard } from "@/features/lists/components/list-card";
 import { getLists } from "@/features/lists/server/lists.queries";
 import { getPreferences } from "@/features/preferences/server/preferences.queries";
@@ -28,9 +28,9 @@ export default function ListsPage() {
     <div className="flex flex-col gap-6">
       <ListsHeader active="mine" />
 
-      <Suspense fallback={<ListsGridSkeleton />}>
+      <SuspenseReveal fallback={<ListsGridSkeleton />}>
         <ListsGrid />
-      </Suspense>
+      </SuspenseReveal>
     </div>
   );
 }

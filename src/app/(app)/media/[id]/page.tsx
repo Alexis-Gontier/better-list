@@ -42,6 +42,7 @@ import {
   serializeMediaTab,
 } from "@/app/(app)/media/[id]/_lib/media-tab-params";
 import { ReportAniListStatus } from "@/components/layout/anilist-outage-notice";
+import { SuspenseReveal } from "@/components/shared/suspense-reveal";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { routes } from "@/config/routes";
@@ -175,14 +176,14 @@ export default function MediaPage({
   searchParams,
 }: PageProps<"/media/[id]">) {
   return (
-    <Suspense fallback={<MediaDetailSkeleton />}>
+    <SuspenseReveal fallback={<MediaDetailSkeleton />}>
       {/*
         Les deux promesses descendent sans être attendues ici. `searchParams` rejoint `params` pour
         la même raison qu'elle : l'attendre dans la page bloquerait la coquille statique, alors
         qu'en dessous de la frontière elle ne retarde que le contenu.
       */}
       <MediaDetailContent params={params} searchParams={searchParams} />
-    </Suspense>
+    </SuspenseReveal>
   );
 }
 
@@ -318,7 +319,7 @@ async function MediaDetailContent({
           L'aperçu n'attend rien — sa donnée est déjà là —, mais il traverse la même frontière : deux
           chemins de rendu pour un même emplacement produiraient deux hauteurs de départ.
         */}
-        <Suspense fallback={<MediaTabSkeleton />} key={active}>
+        <SuspenseReveal fallback={<MediaTabSkeleton />} key={active}>
           <MediaTabPanel
             active={active}
             includeAdult={includeAdult}
@@ -326,7 +327,7 @@ async function MediaDetailContent({
             tabHref={tabHref}
             titleLanguage={titleLanguage}
           />
-        </Suspense>
+        </SuspenseReveal>
       </MediaTabs>
     </article>
   );

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-
 import { AiringScopeToggle } from "@/app/(app)/calendar/_components/airing-scope-toggle";
 import {
   type AiringCell,
@@ -17,6 +16,7 @@ import {
   loadCalendarParams,
 } from "@/app/(app)/calendar/_lib/calendar-params";
 import { PageHeading } from "@/components/shared/page-heading";
+import { SuspenseReveal } from "@/components/shared/suspense-reveal";
 import { Button } from "@/components/ui/button";
 import {
   Empty,
@@ -93,9 +93,11 @@ export default function CalendarPage({ searchParams }: PageProps<"/calendar">) {
         </Suspense>
       </div>
 
-      <Suspense fallback={<AiringWeekSkeleton />}>
-        <AiringWeekContent searchParams={searchParams} />
-      </Suspense>
+      <SuspenseReveal fallback={<AiringWeekSkeleton />}>
+        <div data-results>
+          <AiringWeekContent searchParams={searchParams} />
+        </div>
+      </SuspenseReveal>
     </div>
   );
 }
