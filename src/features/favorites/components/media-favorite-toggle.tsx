@@ -57,11 +57,12 @@ export function MediaFavoriteToggle({ mediaId }: { mediaId: number }) {
 
   return (
     <Button
+      aria-busy={isPending}
       aria-label={label}
       aria-pressed={favorite ?? false}
-      disabled={favorite === null || isPending}
+      disabled={favorite === null}
       onClick={() => {
-        if (favorite === null) return;
+        if (favorite === null || isPending) return;
         const next = !favorite;
         setFavoriteState(next);
         execute({
@@ -73,7 +74,7 @@ export function MediaFavoriteToggle({ mediaId }: { mediaId: number }) {
       title={label}
       variant="outline"
     >
-      <HeartIcon className={cn(favorite && "fill-current")} />
+      <HeartIcon className={cn("press-icon", favorite && "fill-current")} />
     </Button>
   );
 }

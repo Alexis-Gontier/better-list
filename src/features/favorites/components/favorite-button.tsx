@@ -59,7 +59,7 @@ export function FavoriteButton({
           size="icon"
           variant="outline"
         >
-          <HeartIcon className={cn(favorite && "fill-current")} />
+          <HeartIcon className={cn("press-icon", favorite && "fill-current")} />
         </Button>
       </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>

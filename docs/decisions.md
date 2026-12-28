@@ -124,6 +124,11 @@ l'historique git (`git show e122516:docs/`). Les numéros continuent après **D4
   pose `data-navigating` (`LinkPending` dans un lien, `pending` d'une `FilterBar`), et une règle
   `:has()` de `globals.css` fait le reste : aucun contexte React, les résultats restent rendus par
   le serveur. Pas de retour au squelette : la grille disparaîtrait à chaque frappe.
+- **D84** — Une seule courbe pour ce qui entre, sort ou répond à un geste : `--ease-out`, dans
+  `globals.css`, qui remplace celle de Tailwind et passe aux composants shadcn par `--tw-ease`, sans
+  toucher à leur code (D35). En mouvement réduit, menus et fenêtres gardent leur fondu et perdent
+  glissement et zoom. Un contrôle dont le nouvel état est déjà affiché ne se grise pas pendant
+  l'enregistrement, et reprend la valeur du serveur si l'écriture échoue.
 
 ## Interface
 

@@ -52,11 +52,14 @@ export function LikeButton({
 
   return (
     <Button
+      aria-busy={isPending}
       aria-label={label}
       aria-pressed={state.liked}
       className={cn(compact && "relative z-10")}
-      disabled={isPending}
       onClick={() => {
+        // Une bascule : un second envoi déferait le premier. Pas de `disabled`, qui griserait un état
+        // déjà affiché.
+        if (isPending) return;
         setState(({ liked, count }) => ({
           liked: !liked,
           count: count + (liked ? -1 : 1),
@@ -68,7 +71,7 @@ export function LikeButton({
       variant={compact ? "ghost" : "outline"}
     >
       <HeartIcon
-        className={cn(state.liked && "fill-primary text-primary")}
+        className={cn("press-icon", state.liked && "fill-primary text-primary")}
         data-icon="inline-start"
       />
       {state.count}

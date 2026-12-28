@@ -210,7 +210,7 @@ export function VolumeBoard({
                   44 px sur téléphone, 36 au-dessus de `sm` : c'est le seuil tactile, et cet écran
                   se consulte debout dans un rayon.
                 */
-                "inline-flex size-11 items-center justify-center rounded-md border text-xs tabular-nums transition-colors sm:size-9",
+                "inline-flex size-11 items-center justify-center rounded-md border text-xs tabular-nums transition-[color,background-color,border-color,scale] motion-safe:active:scale-95 sm:size-9",
                 filled
                   ? "border-foreground bg-foreground text-background"
                   : "border-border bg-card text-muted-foreground hover:border-foreground/30 hover:bg-muted",
