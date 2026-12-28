@@ -82,12 +82,7 @@ test("ranger une œuvre dans un palier au clavier", async ({ page }) => {
   const cover = reserve.getByRole("button", { name: TITLE });
   await expect(cover).toBeVisible();
 
-  /*
-    Espace saisit, la flèche monte d'une rangée (le dernier palier), Espace pose. Deux attentes que
-    rien n'annonce : l'hydratation (avant elle, Espace ne saisit rien) et la mesure des rangées par
-    dnd-kit (avant elle, la flèche ne mène nulle part). D'où la boucle : Échap annule une saisie à
-    moitié faite, et chaque tentative repart de la réserve.
-  */
+  // Avant l'hydratation, Espace ne saisit rien, et rien ne l'annonce : d'où la boucle.
   await expect(async () => {
     await page.keyboard.press("Escape");
     await cover.focus();
@@ -95,11 +90,13 @@ test("ranger une œuvre dans un palier au clavier", async ({ page }) => {
     await expect(
       page.getByRole("button", { name: TITLE, pressed: true }),
     ).toBeVisible({ timeout: 1_000 });
-    await page.keyboard.press("ArrowUp");
-    await expect(
-      page.getByRole("status").filter({ hasText: "palier D" }),
-    ).toBeAttached({ timeout: 1_000 });
   }).toPass({ timeout: 20_000 });
+
+  // Une seule flèche, sitôt l'œuvre saisie : elle ne doit pas se perdre (`PromptKeyboardSensor`).
+  await page.keyboard.press("ArrowUp");
+  await expect(
+    page.getByRole("status").filter({ hasText: "palier D" }),
+  ).toBeAttached();
   await page.keyboard.press("Space");
 
   const lastTier = page.getByRole("region", { name: "Palier D" });

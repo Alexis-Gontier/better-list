@@ -8,6 +8,7 @@ import {
   type DragEndEvent,
   type DragOverEvent,
   KeyboardSensor,
+  type KeyboardSensorProps,
   MouseSensor,
   pointerWithin,
   rectIntersection,
@@ -63,6 +64,40 @@ const collision: CollisionDetection = (args) => {
   return overlapping.length > 0 ? overlapping : closestCorners(args);
 };
 
+/**
+ * Entre la saisie et le moment où dnd-kit écoute le clavier **et** connaît les rangées, une flèche
+ * se perdait. React reporte cette mesure tant que le fondu d'arrivée (D82) dure. On retient donc
+ * les touches, puis on les rejoue.
+ */
+class PromptKeyboardSensor extends KeyboardSensor {
+  constructor(props: KeyboardSensorProps) {
+    super(props);
+    const early: KeyboardEvent[] = [];
+    const hold = (event: KeyboardEvent) => {
+      if (!/^(Arrow|Space|Enter|Escape)/.test(event.code)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      early.push(event);
+    };
+    const replay = () => {
+      const { active, droppableRects } = props.context.current;
+      // `active` nul : le glisser a été annulé entre-temps, il n'y a plus rien à attendre.
+      if (active && droppableRects.size === 0) {
+        setTimeout(replay);
+        return;
+      }
+      window.removeEventListener("keydown", hold, true);
+      for (const event of early) {
+        event.target?.dispatchEvent(new KeyboardEvent("keydown", event));
+      }
+    };
+    // En capture sur `window` : l'Espace qui vient de saisir a déjà passé cette phase.
+    window.addEventListener("keydown", hold, true);
+    // Après le `setTimeout` où dnd-kit pose son écouteur, que `super` vient de programmer.
+    setTimeout(replay);
+  }
+}
+
 const tierKey = (index: number) => `tier-${index}`;
 const tierIndexOf = (key: string) =>
   key === RESERVE ? null : Number(key.slice("tier-".length));
@@ -117,7 +152,7 @@ export function TierBoard({
     useSensor(TouchSensor, {
       activationConstraint: { delay: 200, tolerance: 8 },
     }),
-    useSensor(KeyboardSensor, {
+    useSensor(PromptKeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
       keyboardCodes: {
         start: ["Space"],
