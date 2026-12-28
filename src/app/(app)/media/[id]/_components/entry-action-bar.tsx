@@ -162,10 +162,13 @@ export function EntryActionBar({
   }
 
   const save = useAction(saveEntry, {
-    onError: ({ error }) =>
+    onError: ({ error }) => {
+      // L'entrée n'a pas bougé, donc sa signature non plus : le recalage ci-dessus ne jouera pas.
+      setDraft(entryDraftFrom(entry));
       toast.error(
         error.serverError ?? "L'enregistrement n'a pas abouti. Réessayez.",
-      ),
+      );
+    },
   });
 
   /**
@@ -206,7 +209,6 @@ export function EntryActionBar({
       {entry ? (
         <>
           <EntryStatusSelect
-            disabled={save.isPending}
             onValueChange={(status) => commit({ status }, { status })}
             value={draft.status}
           />
