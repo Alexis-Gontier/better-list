@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import * as z from "zod";
 import {
   LISTS_GRID_COLUMNS,
@@ -9,6 +8,7 @@ import {
 import { ListsHeader } from "@/app/(app)/lists/_components/lists-header";
 import { CommunityEmpty } from "@/app/(app)/lists/community/_components/community-empty";
 import { CommunitySort } from "@/app/(app)/lists/community/_components/community-sort";
+import { SuspenseReveal } from "@/components/shared/suspense-reveal";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/config/routes";
 import { CommunityListCard } from "@/features/lists/components/community-list-card";
@@ -36,9 +36,9 @@ export default function CommunityPage({
   return (
     <div className="flex flex-col gap-6">
       <ListsHeader active="community" />
-      <Suspense fallback={<ListsGridSkeleton />}>
+      <SuspenseReveal fallback={<ListsGridSkeleton />}>
         <CommunityGrid searchParams={searchParams} />
-      </Suspense>
+      </SuspenseReveal>
     </div>
   );
 }

@@ -386,3 +386,63 @@
     }
   }
 }
+
+/*
+  Les transitions de vue (D82) : le squelette s'efface, le contenu arrive en fondu
+  (`SuspenseReveal`). La racine n'est pas fondue : tout ce qui n'a pas de transition à soi change
+  d'un coup, comme avant, au lieu de se figer le temps de l'animation.
+*/
+::view-transition {
+  /* Le calque capte sinon les clics tant que l'animation court. */
+  pointer-events: none;
+}
+
+/* Même sans fondu, le groupe racine garde 250 ms d'animation du navigateur : la transition, et celle
+   qui attend derrière elle, dureraient d'autant. */
+::view-transition-group(root) {
+  animation: none;
+}
+
+::view-transition-old(root) {
+  display: none;
+}
+
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(.reveal-out) {
+  animation: 120ms ease-out both view-fade reverse;
+}
+
+::view-transition-new(.reveal-in) {
+  animation: 200ms ease-out both view-fade;
+}
+
+/* Les groupes animés se peignent au-dessus de la page : sans nom à lui, l'en-tête collant passerait
+   dessous dès qu'on a défilé. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@keyframes view-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.reveal-out),
+  ::view-transition-new(.reveal-in) {
+    animation: none;
+  }
+}

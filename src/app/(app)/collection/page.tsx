@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ShelfStateRow } from "@/app/(app)/collection/_components/shelf-state-row";
 import { PageHeading } from "@/components/shared/page-heading";
+import { SuspenseReveal } from "@/components/shared/suspense-reveal";
 import { Button } from "@/components/ui/button";
 import {
   Empty,
@@ -65,9 +66,9 @@ export default function CollectionPage({
         <Separator />
       </div>
 
-      <Suspense fallback={<ShelfRowsSkeleton />}>
+      <SuspenseReveal fallback={<ShelfRowsSkeleton />}>
         <Shelf searchParams={searchParams} />
-      </Suspense>
+      </SuspenseReveal>
     </div>
   );
 }

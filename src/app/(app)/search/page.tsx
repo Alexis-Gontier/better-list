@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
-
 import { SearchFilterBar } from "@/app/(app)/search/_components/search-filter-bar";
 import { searchCardDetail } from "@/app/(app)/search/_lib/search-card-detail";
 import { getYearBounds } from "@/app/(app)/search/_lib/year-bounds";
@@ -16,6 +14,7 @@ import {
   CataloguePaginationSkeleton,
 } from "@/components/shared/catalogue-pagination";
 import { PageHeading } from "@/components/shared/page-heading";
+import { SuspenseReveal } from "@/components/shared/suspense-reveal";
 import { Button } from "@/components/ui/button";
 import {
   Empty,
@@ -88,7 +87,7 @@ export default async function SearchPage({
         statique, elle n'a aucune raison d'attendre AniList pour s'afficher. Une frontière par zone,
         jamais de `loading.tsx` de segment (CLAUDE.md).
       */}
-      <Suspense
+      <SuspenseReveal
         fallback={
           /*
             La grille **et sa pagination** : les deux viennent de la même lecture, donc de la même
@@ -102,7 +101,7 @@ export default async function SearchPage({
         }
       >
         <SearchResults searchParams={searchParams} />
-      </Suspense>
+      </SuspenseReveal>
     </div>
   );
 }

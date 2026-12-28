@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-
 import { LibraryFilterBar } from "@/app/(app)/library/_components/library-filter-bar";
 import { LibraryStatusRow } from "@/app/(app)/library/_components/library-status-row";
 import {
@@ -14,6 +13,7 @@ import {
   CataloguePaginationSkeleton,
 } from "@/components/shared/catalogue-pagination";
 import { PageHeading } from "@/components/shared/page-heading";
+import { SuspenseReveal } from "@/components/shared/suspense-reveal";
 import { Button } from "@/components/ui/button";
 import {
   Empty,
@@ -83,7 +83,7 @@ export default function LibraryPage({ searchParams }: PageProps<"/library">) {
         <Separator />
       </div>
 
-      <Suspense
+      <SuspenseReveal
         fallback={
           /*
             La grille **et sa pagination** : les deux viennent de la même lecture, donc de la même
@@ -97,7 +97,7 @@ export default function LibraryPage({ searchParams }: PageProps<"/library">) {
         }
       >
         <LibraryResults searchParams={searchParams} />
-      </Suspense>
+      </SuspenseReveal>
     </div>
   );
 }

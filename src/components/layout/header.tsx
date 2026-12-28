@@ -21,7 +21,10 @@ import type { SessionUser } from "@/lib/auth/server";
  */
 export function Header({ user }: { user: SessionUser }) {
   return (
-    <header className="sticky top-0 z-40 w-full border-b bg-background">
+    <header
+      className="sticky top-0 z-40 w-full border-b bg-background"
+      style={{ viewTransitionName: "site-header" }}
+    >
       <div className="container mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex h-14 items-center justify-between gap-4">
           <div className="flex items-center gap-2 md:gap-6">

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import * as z from "zod";
-
 import { ReportAniListStatus } from "@/components/layout/anilist-outage-notice";
 import { CataloguePagination } from "@/components/shared/catalogue-pagination";
+import { SuspenseReveal } from "@/components/shared/suspense-reveal";
 import {
   Empty,
   EmptyDescription,
@@ -68,9 +67,9 @@ export default function CharacterPage({
   searchParams,
 }: PageProps<"/character/[id]">) {
   return (
-    <Suspense fallback={<PersonPageSkeleton />}>
+    <SuspenseReveal fallback={<PersonPageSkeleton />}>
       <CharacterContent params={params} searchParams={searchParams} />
-    </Suspense>
+    </SuspenseReveal>
   );
 }
 

@@ -112,6 +112,13 @@ l'historique git (`git show e122516:docs/`). Les numéros continuent après **D4
 - **D81** — Vercel Speed Insights mesure les Web Vitals réels (gratuit sur Hobby, 10 000 événements
   par mois). `<SpeedInsights />` vit dans le layout racine ; script et mesures passent par
   `/_vercel/speed-insights/`, même origine, donc la CSP (D77) reste inchangée.
+- **D82** — Les chargements passent par des View Transitions (`SuspenseReveal`, `<ViewTransition>` de
+  React, sans dépendance) : le squelette s'efface, le contenu arrive en fondu, 200 ms au plus. Un
+  seul par écran, sur la zone principale, plus le panneau d'onglets de la fiche : React enchaîne les
+  transitions, et l'accueil, le profil et `/settings`, faits de zones indépendantes, clignoteraient.
+  La racine n'est pas fondue, l'en-tête porte son propre nom pour rester au-dessus, et rien ne bouge
+  sous `prefers-reduced-motion`. Pas de jaquette qui grandit de la grille vers la fiche : il
+  faudrait que la fiche soit prête au clic, donc précharger, et le quota AniList l'interdit.
 
 ## Interface
 
