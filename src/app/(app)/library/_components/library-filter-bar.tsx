@@ -85,7 +85,7 @@ const RESET_FILTERS = {
 };
 
 export function LibraryFilterBar({ includeAdult }: { includeAdult: boolean }) {
-  const [filters, setFilters] = useUrlFilters(barParsers);
+  const [filters, setFilters, isPending] = useUrlFilters(barParsers);
 
   /** Toute facette qui change ramène à la première page — sinon on atterrit sur une page vide. */
   const update = (next: Partial<typeof filters>) =>
@@ -129,6 +129,7 @@ export function LibraryFilterBar({ includeAdult }: { includeAdult: boolean }) {
       canClear={canClear}
       chips={chips}
       onClearAll={() => setFilters(RESET_FILTERS)}
+      pending={isPending}
     >
       <FilterSearchField
         label="Chercher dans ma bibliothèque"

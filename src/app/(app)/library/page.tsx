@@ -96,7 +96,9 @@ export default function LibraryPage({ searchParams }: PageProps<"/library">) {
           </div>
         }
       >
-        <LibraryResults searchParams={searchParams} />
+        <div data-results>
+          <LibraryResults searchParams={searchParams} />
+        </div>
       </SuspenseReveal>
     </div>
   );

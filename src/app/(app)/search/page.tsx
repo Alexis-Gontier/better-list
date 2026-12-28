@@ -100,7 +100,9 @@ export default async function SearchPage({
           </div>
         }
       >
-        <SearchResults searchParams={searchParams} />
+        <div data-results>
+          <SearchResults searchParams={searchParams} />
+        </div>
       </SuspenseReveal>
     </div>
   );

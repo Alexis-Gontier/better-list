@@ -123,7 +123,7 @@ type SearchFilterBarProps = {
 };
 
 export function SearchFilterBar({ yearBounds }: SearchFilterBarProps) {
-  const [filters, setFilters] = useUrlFilters(barParsers, {
+  const [filters, setFilters, isPending] = useUrlFilters(barParsers, {
     /*
       Sans anti-rebond, une frappe coûte une requête AniList : « frieren » en dépenserait sept, dont
       six dont personne ne verra le résultat, sur les trente que la minute partage entre tous les
@@ -258,6 +258,7 @@ export function SearchFilterBar({ yearBounds }: SearchFilterBarProps) {
       canClear={canClear}
       chips={chips}
       onClearAll={() => setFilters(RESET_FILTERS)}
+      pending={isPending}
       panel={
         <SearchFilterPanel
           filters={filters}

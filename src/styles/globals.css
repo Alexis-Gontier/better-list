@@ -446,3 +446,16 @@
     animation: none;
   }
 }
+
+/*
+  L'attente (D83) : dès qu'un filtre, une page ou une semaine est demandé, les résultats en place
+  s'atténuent, et ceux qui les remplacent remontent à pleine opacité. Une transition, pas une
+  animation : une réponse rapide la renverse en route, sans saut.
+*/
+[data-results] {
+  transition: opacity 200ms ease-out;
+}
+
+main:has([data-navigating]) [data-results] {
+  opacity: 0.5;
+}

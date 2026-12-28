@@ -68,7 +68,9 @@ export default function CharacterPage({
 }: PageProps<"/character/[id]">) {
   return (
     <SuspenseReveal fallback={<PersonPageSkeleton />}>
-      <CharacterContent params={params} searchParams={searchParams} />
+      <div data-results>
+        <CharacterContent params={params} searchParams={searchParams} />
+      </div>
     </SuspenseReveal>
   );
 }

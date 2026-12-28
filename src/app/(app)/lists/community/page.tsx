@@ -8,6 +8,7 @@ import {
 import { ListsHeader } from "@/app/(app)/lists/_components/lists-header";
 import { CommunityEmpty } from "@/app/(app)/lists/community/_components/community-empty";
 import { CommunitySort } from "@/app/(app)/lists/community/_components/community-sort";
+import { LinkPending } from "@/components/shared/link-pending";
 import { SuspenseReveal } from "@/components/shared/suspense-reveal";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/config/routes";
@@ -37,7 +38,9 @@ export default function CommunityPage({
     <div className="flex flex-col gap-6">
       <ListsHeader active="community" />
       <SuspenseReveal fallback={<ListsGridSkeleton />}>
-        <CommunityGrid searchParams={searchParams} />
+        <div data-results>
+          <CommunityGrid searchParams={searchParams} />
+        </div>
       </SuspenseReveal>
     </div>
   );
@@ -75,6 +78,7 @@ async function CommunityGrid({
             scroll={false}
           >
             Voir plus
+            <LinkPending />
           </Link>
         </Button>
       ) : null}

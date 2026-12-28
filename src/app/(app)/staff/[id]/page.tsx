@@ -81,7 +81,9 @@ export default function StaffPage({
 }: PageProps<"/staff/[id]">) {
   return (
     <SuspenseReveal fallback={<PersonPageSkeleton />}>
-      <StaffContent params={params} searchParams={searchParams} />
+      <div data-results>
+        <StaffContent params={params} searchParams={searchParams} />
+      </div>
     </SuspenseReveal>
   );
 }

@@ -94,7 +94,9 @@ export default function CalendarPage({ searchParams }: PageProps<"/calendar">) {
       </div>
 
       <SuspenseReveal fallback={<AiringWeekSkeleton />}>
-        <AiringWeekContent searchParams={searchParams} />
+        <div data-results>
+          <AiringWeekContent searchParams={searchParams} />
+        </div>
       </SuspenseReveal>
     </div>
   );

@@ -67,7 +67,9 @@ export default function CollectionPage({
       </div>
 
       <SuspenseReveal fallback={<ShelfRowsSkeleton />}>
-        <Shelf searchParams={searchParams} />
+        <div data-results>
+          <Shelf searchParams={searchParams} />
+        </div>
       </SuspenseReveal>
     </div>
   );

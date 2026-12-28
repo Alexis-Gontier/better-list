@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { LinkPending } from "@/components/shared/link-pending";
 import { routes } from "@/config/routes";
 import { EntryStatusDot } from "@/features/tracking/components/entry-status-dot";
 import {
@@ -142,6 +143,7 @@ function StatusLink({
         >
           {count}
         </span>
+        <LinkPending />
       </Link>
     </li>
   );
